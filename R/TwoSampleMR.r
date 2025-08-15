@@ -103,7 +103,11 @@ make_TwoSampleMR_dat <- function(id1, id2, proxies=TRUE, nthreads=1, vcfdir=opti
 			}
 		} else {
 			message("Clumping ", id1$filename[i])
-			stopifnot(file.exists(bfile))
+			stopifnot(
+        			file.exists(paste0(bfile, ".bed")),
+        			file.exists(paste0(bfile, ".bim")),
+        			file.exists(paste0(bfile, ".fam"))
+      				)
 			o <- query_gwas(id1$filename[i], pval=pval)
 			p <- gwasvcf_to_TwoSampleMR(o, "exposure")
 			names(p)[names(p) == "pval.exposure"] <- "pval"
