@@ -10,7 +10,7 @@
 #' return 0 if success, 1 if there was a problem
 gwasvcf_to_pwcoco <- function(vcf1, vcf2, chrompos, type1=NULL, type2=NULL, outfile)
 {
-	overlap <- gwasvcf::vcflist_overlap(list(vcf1, vcf2), chrompos)
+	overlap <- gwasvcf::vcflist_overlaps(list(vcf1, vcf2), chrompos)
 	vcf1 <- overlap[[1]]
 	vcf2 <- overlap[[2]]
 	
@@ -64,8 +64,8 @@ gwasvcf_to_pwcoco <- function(vcf1, vcf2, chrompos, type1=NULL, type2=NULL, outf
 		tib2 <- tib2[c("SNP", "A1", "A2", "freq", "b", "se", "p", "N")]
 	}
 	
-	write.table(tib1, file=paste0(outfile, "1.txt"), row=F, col=T, qu=F)
-	write.table(tib1, file=paste0(outfile, "2.txt"), row=F, col=T, qu=F)
+	utils::write.table(tib1, file=paste0(outfile, "1.txt"), row=F, col=T, qu=F)
+	utils::write.table(tib1, file=paste0(outfile, "2.txt"), row=F, col=T, qu=F)
 	return(0)
 }
 
@@ -127,8 +127,8 @@ ieugwasr_to_pwcoco <- function(id1, id2, chrompos, type1=NULL, type2=NULL, outfi
 		tib2$N_case <- info2$ncase
 	}
 	
-	write.table(tib1, file=paste0(outfile, "1.txt"), row=F, col=T, qu=F)
-	write.table(tib2, file=paste0(outfile, "2.txt"), row=F, col=T, qu=F)
+	utils::write.table(tib1, file=paste0(outfile, "1.txt"), row=F, col=T, qu=F)
+	utils::write.table(tib2, file=paste0(outfile, "2.txt"), row=F, col=T, qu=F)
 	return(0)
 }
 

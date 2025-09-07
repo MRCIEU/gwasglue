@@ -45,7 +45,8 @@ ieugwasr_to_finemapr <- function(region, id, bfile=NULL, plink_bin=NULL)
 	return(out)
 }
 
-print.FinemaprList <- function(x)
+#' @export
+print.FinemaprList <- function(x, ...)
 {
 	utils::str(x)
 }
